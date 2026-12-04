@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #172033;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #14213d;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    font-size: 35px;
+    color: #5ee0b5;
+}
+
+.brand h2 {
+    font-size: 20px;
+}
+
+.brand small {
+    color: #aab6cc;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #bdc8dc;
+    padding: 14px;
+    border-radius: 9px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #263b60;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #bdc8dc;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot,
+.event-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #16b981;
+    display: inline-block;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    max-width: 1600px;
+    margin: auto;
+    width: 100%;
+}
+
+.topbar,
+.welcome,
+.panel-heading,
+.card-heading,
+.device,
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar {
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+.topbar p,
+.welcome p,
+.panel-heading p,
+.device p {
+    color: #7d879a;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.connection {
+    background: white;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.welcome {
+    margin-bottom: 20px;
+}
+
+.date {
+    color: #7d879a;
+    font-size: 13px;
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.sensor-card,
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(20, 33, 61, 0.04);
+}
+
+.card-heading {
+    color: #7d879a;
+    font-size: 14px;
+}
+
+.sensor-icon {
+    font-size: 23px;
+}
+
+.sensor-card h2 {
+    font-size: 30px;
+    margin: 20px 0 9px;
+}
+
+.sensor-card h2 small {
+    font-size: 16px;
+}
+
+.sensor-card p {
+    font-size: 13px;
+}
+
+.normal {
+    color: #12a477;
+}
+
+.warning {
+    color: #d18a20;
+}
+
+.danger {
+    color: #dc4444;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+}
+
+.tag {
+    background: #edf2ff;
+    color: #526cb2;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.device {
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.device h3 {
+    font-size: 15px;
+}
+
+.control-btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.control-btn.on {
+    background: #e2f8ef;
+    color: #079466;
+}
+
+.control-btn.off {
+    background: #f0f1f5;
+    color: #626c7e;
+}
+
+.mode-note {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff8e8;
+    color: #9b741c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.status-row {
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+    gap: 10px;
+}
+
+.chart-panel {
+    margin-bottom: 20px;
+}
+
+#temperatureChart {
+    width: 100%;
+    height: 220px;
+}
+
+.event {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.event p {
+    color: #7d879a;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.event small {
+    margin-left: auto;
+    color: #929bad;
+}
+
+footer {
+    text-align: center;
+    color: #929bad;
+    font-size: 12px;
+    padding: 25px 0 5px;
+}
+
+@media (max-width: 1000px) {
+    .sensor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
