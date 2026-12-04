@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Automation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">⌂</span>
+            <div>
+                <h2>SmartHome</h2>
+                <small>Automation System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="#dashboard">▦ Dashboard</a>
+            <a href="#sensors">◉ Sensors</a>
+            <a href="#controls">⚙ Device Controls</a>
+            <a href="#events">▤ Event History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span>Frontend preview</span>
+        </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Smart Home Dashboard</h1>
+                <p>Monitor and control your home environment</p>
+            </div>
+            <div class="connection">
+                <span class="status-dot"></span>
+                Demo Mode – PIC not connected
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>System Overview</h2>
+                <p>Your smart home monitoring center</p>
+            </div>
+            <div class="date" id="currentDate"></div>
+        </section>
+
+        <section class="sensor-grid" id="sensors">
+
+            <article class="sensor-card">
+                <div class="card-heading">
+                    <span>Temperature</span>
+                    <span class="sensor-icon">🌡</span>
+                </div>
+                <h2><span id="temperature">29</span><small> °C</small></h2>
+                <p id="temperatureStatus" class="normal">Normal temperature</p>
+            </article>
+
+            <article class="sensor-card">
+                <div class="card-heading">
+                    <span>Gas Detection</span>
+                    <span class="sensor-icon">◉</span>
+                </div>
+                <h2 id="gasStatus">Normal</h2>
+                <p id="gasDescription" class="normal">No gas detected</p>
+            </article>
+
+            <article class="sensor-card">
+                <div class="card-heading">
+                    <span>Motion Detection</span>
+                    <span class="sensor-icon">⌁</span>
+                </div>
+                <h2 id="motionStatus">Clear</h2>
+                <p id="motionDescription" class="normal">No motion detected</p>
+            </article>
+
+            <article class="sensor-card">
+                <div class="card-heading">
+                    <span>Light Level</span>
+                    <span class="sensor-icon">☀</span>
+                </div>
+                <h2 id="lightStatus">ON</h2>
+                <p>Automatic lighting</p>
+            </article>
+
+        </section>
+
+        <section class="content-grid">
+
+            <article class="panel" id="controls">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Device Controls</h2>
+                        <p>Manage your home appliances</p>
+                    </div>
+                    <span class="tag">Preview only</span>
+                </div>
+
+                <div class="device">
+                    <div>
+                        <h3>Room Light</h3>
+                        <p id="lightMode">Currently ON</p>
+                    </div>
+                    <button id="lightButton" class="control-btn on"
+                        onclick="toggleDevice('light')">Turn OFF</button>
+                </div>
+
+                <div class="device">
+                    <div>
+                        <h3>Exhaust Fan</h3>
+                        <p id="fanMode">Currently OFF</p>
+                    </div>
+                    <button id="fanButton" class="control-btn off"
+                        onclick="toggleDevice('fan')">Turn ON</button>
+                </div>
+
+                <div class="mode-note">
+                    These buttons currently change the dashboard preview.
+                    Hardware control will be enabled after backend integration.
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>System Status</h2>
+                        <p>Hardware and security overview</p>
+                    </div>
+                </div>
+
+                <div class="status-row">
+                    <span>PIC Controller</span>
+                    <strong class="warning">Not connected</strong>
+                </div>
+                <div class="status-row">
+                    <span>UART Communication</span>
+                    <strong class="warning">Waiting</strong>
+                </div>
+                <div class="status-row">
+                    <span>Gas Alarm</span>
+                    <strong id="alarmStatus" class="normal">Inactive</strong>
+                </div>
+                <div class="status-row">
+                    <span>Security System</span>
+                    <strong class="normal">Armed</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="panel chart-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Temperature Monitoring</h2>
+                    <p>Illustrative temperature history</p>
+                </div>
+                <span class="tag">Demo data</span>
+            </div>
+            <canvas id="temperatureChart"></canvas>
+        </section>
+
+        <section class="panel" id="events">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Events</h2>
+                    <p>System activity log</p>
+                </div>
+            </div>
+            <div id="eventList">
+                <div class="event">
+                    <span class="event-dot"></span>
+                    <div>
+                        <strong>System dashboard initialized</strong>
+                        <p>Waiting for hardware connection</p>
+                    </div>
+                    <small>Now</small>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Smart Home Automation and Security System · PIC16F877A
+        </footer>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
